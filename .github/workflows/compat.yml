@@ -37,7 +37,10 @@ jobs:
       - name: Run the smoke tests
         id: smoke
         continue-on-error: true
-        run: xvfb-run -a python tests/smoke.py --out results/latest.json
+        run: |
+          echo "GITHUB_ACTIONS=$GITHUB_ACTIONS"
+          python -c "import os; print('env seen by python:', os.environ.get('GITHUB_ACTIONS'))"
+          xvfb-run -a python tests/smoke.py --out results/latest.json
 
       - name: Update the README results
         run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
