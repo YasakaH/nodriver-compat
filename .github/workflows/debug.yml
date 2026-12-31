@@ -126,3 +126,28 @@ jobs:
           PY
           python /tmp/prof.py
           xvfb-run -a python tests/smoke.py --out /tmp/s.json 2>&1 | grep -E "PASS|FAIL|passed|nodriver 0" || true
+      - name: Same as compat workflow
+        run: |
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb xvfb > /dev/null
+          google-chrome --version
+          ls -la /bin/chromium
+          cat > /tmp/v.py <<'PY'
+          import nodriver as uc, asyncio, time
+          import nodriver.core.config as c
+          print("nodriver picks", c.Config(sandbox=False).browser_executable_path)
+          async def main():
+              for exe in [None, "/usr/bin/google-chrome"]:
+                  for i in range(2):
+                      t = time.monotonic()
+                      kw = {"browser_executable_path": exe} if exe else {}
+                      try:
+                          b = await uc.start(headless=True, sandbox=False, **kw)
+                          print("exe", exe, "OK", round(time.monotonic()-t,1)); b.stop(); await asyncio.sleep(2)
+                      except Exception as e:
+                          print("exe", exe, "FAIL", round(time.monotonic()-t,1))
+          uc.loop().run_until_complete(main())
+          PY
+          python /tmp/v.py
+          xvfb-run -a python tests/smoke.py --out /tmp/s2.json 2>&1 | grep -E "PASS|FAIL|passed|nodriver 0" || true
