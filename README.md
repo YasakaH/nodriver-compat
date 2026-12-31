@@ -9,27 +9,28 @@ Every Monday, a GitHub Actions workflow installs the newest nodriver from PyPI a
 <!-- RESULTS:START -->
 ![compatibility status](results/badge.svg)
 
-Last run: **2026-12-31 12:38 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **7/12 checks passed**.
+Last run: **2026-12-31 12:40 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
 
 | Check | Result | Detail |
 |---|---|---|
-| launch (headless) | ✅ pass | browser started (headless) on attempt 3 |
+| launch (headless) | ✅ pass | browser started (headless) on attempt 2 |
 | navigate (headless) | ✅ pass | title = 'Compat test page' |
 | select (headless) | ✅ pass | #heading found, 3 li.item found, missing selector returned None |
 | evaluate (headless) | ✅ pass | list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 |
 | screenshot (headless) | ✅ pass | PNG written, 6995 bytes |
 | cookies (headless) | ✅ pass | cookie 'compat=ok' read, cookies saved to file |
 | launch (headed) | ✅ pass | browser started (headed) |
-| navigate (headed) | ❌ fail | AssertionError: unexpected title '' |
-| select (headed) | ❌ fail | skipped: navigate failed |
-| evaluate (headed) | ❌ fail | skipped: navigate failed |
-| screenshot (headed) | ❌ fail | skipped: navigate failed |
-| cookies (headed) | ❌ fail | skipped: navigate failed |
+| navigate (headed) | ✅ pass | title = 'Compat test page' |
+| select (headed) | ✅ pass | #heading found, 3 li.item found, missing selector returned None |
+| evaluate (headed) | ✅ pass | list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 |
+| screenshot (headed) | ✅ pass | PNG written, 9444 bytes |
+| cookies (headed) | ✅ pass | cookie 'compat=ok' read, cookies saved to file |
 
 ### History
 
 | Date | nodriver | Chrome | Passed | Run |
 |---|---|---|---|---|
+| 2026-12-31 12:40 IST | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52921147820) |
 | 2026-12-31 12:38 IST | 0.50.99 | 159.0.8154.112 | ❌ 7/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920924878) |
 | 2026-12-31 12:36 IST | 0.50.99 | 159.0.8154.112 | ❌ 1/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920745374) |
 | 2026-12-31 12:35 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920490968) |
