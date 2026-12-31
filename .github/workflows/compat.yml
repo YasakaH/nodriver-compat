@@ -43,17 +43,29 @@ jobs:
           grep -n "SANDBOX" tests/smoke.py
           git log --oneline -1
           xvfb-run -a python tests/smoke.py --out results/latest.json || true
-          python -c "import nodriver.core.config as c; cfg=c.Config(headless=True, sandbox=False); print('exe', cfg.browser_executable_path); print('params', cfg())"
-          python - <<'PY'
-          import nodriver as uc, asyncio
+          cat > /tmp/diag.py <<'PY'
+          import asyncio, nodriver as uc, nodriver.core.config as c, os, glob
+          cfg = c.Config(headless=True, sandbox=False)
+          print("exe", cfg.browser_executable_path)
+          print("params", cfg())
           async def main():
+              proc = await asyncio.create_subprocess_exec(cfg.browser_executable_path, *cfg(), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+              await asyncio.sleep(4)
+              print("returncode", proc.returncode)
+              if proc.returncode is None:
+                  proc.terminate()
+              out, err = await proc.communicate()
+              print("stderr:", err.decode(errors="replace")[-1500:])
+              port = [p for p in cfg() if p.startswith("--remote")]
+              print("port files", glob.glob(cfg.user_data_dir + "/DevToolsActivePort"))
               try:
                   b = await uc.start(headless=True, sandbox=False); print("direct start OK"); b.stop()
               except Exception as e:
                   print("direct start FAIL")
-          uc.loop().run_until_complete(main())
+          asyncio.run(main())
           PY
-
+          python /tmp/diag.py
+          ls -la /tmp | grep uc_ | head
       - name: Update the README results
         run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
