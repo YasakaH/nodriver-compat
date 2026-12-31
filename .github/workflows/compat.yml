@@ -37,29 +37,25 @@ jobs:
       - name: Run the smoke tests
         id: smoke
         continue-on-error: true
+        run: xvfb-run -a python tests/smoke.py --out results/latest.json
+
+      - name: Temporary launch comparison
         run: |
-          echo "GITHUB_ACTIONS=$GITHUB_ACTIONS"
-          python -c "import os; print('env seen by python:', os.environ.get('GITHUB_ACTIONS'))"
-          grep -n "SANDBOX" tests/smoke.py
-          git log --oneline -1
-          xvfb-run -a python tests/smoke.py --out results/latest.json || true
+          cat > /tmp/plain.py <<'PY'
+          import nodriver as uc
+          async def m():
+              try:
+                  b = await uc.start(headless=True, sandbox=False); print('plain OK'); b.stop()
+              except Exception as e:
+                  print('plain FAIL')
+          uc.loop().run_until_complete(m())
+          PY
+          echo "--- plain start"; python /tmp/plain.py 2>&1 | grep -E "plain" || true
           echo "--- smoke without xvfb"; python tests/smoke.py --out /tmp/a.json 2>&1 | grep -E "PASS launch|FAIL launch|passed" || true
-          echo "--- plain start"; python -c "
-import nodriver as uc
-async def m():
-    try:
-        b = await uc.start(headless=True, sandbox=False); print('plain OK'); b.stop()
-    except Exception as e: print('plain FAIL')
-uc.loop().run_until_complete(m())" 2>&1 | grep -E "plain" || true
+          echo "--- start under xvfb"; xvfb-run -a python /tmp/plain.py 2>&1 | grep -E "plain" || true
           echo "--- smoke under xvfb again"; xvfb-run -a python tests/smoke.py --out /tmp/b.json 2>&1 | grep -E "PASS launch|FAIL launch|passed" || true
-          echo "--- start under xvfb"; xvfb-run -a python -c "
-import nodriver as uc
-async def m():
-    try:
-        b = await uc.start(headless=True, sandbox=False); print('xvfb OK'); b.stop()
-    except Exception as e: print('xvfb FAIL')
-uc.loop().run_until_complete(m())" 2>&1 | grep -E "xvfb" || true
           ps aux | grep -c "[c]hrom" || true
+
       - name: Update the README results
         run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
