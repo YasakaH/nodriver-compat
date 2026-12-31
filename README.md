@@ -32,19 +32,6 @@ Last run: **2026-12-31 12:57 IST**. nodriver **0.50.99**, Google Chrome 159.0.81
 |---|---|---|---|---|
 | 2026-12-31 12:57 IST | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52923493483) |
 | 2026-12-31 12:40 IST | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52921147820) |
-| 2026-12-31 12:38 IST | 0.50.99 | 159.0.8154.112 | ❌ 7/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920924878) |
-| 2026-12-31 12:36 IST | 0.50.99 | 159.0.8154.112 | ❌ 1/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920745374) |
-| 2026-12-31 12:35 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920490968) |
-| 2026-12-31 12:33 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920320352) |
-| 2026-12-31 12:31 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920098451) |
-| 2026-12-31 12:30 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52919900888) |
-| 2026-12-31 12:28 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52919709167) |
-| 2026-12-31 12:27 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52919538732) |
-| 2026-12-31 12:26 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52919425284) |
-| 2026-12-31 12:25 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52919247718) |
-| 2026-12-31 12:23 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52919093694) |
-| 2026-12-31 12:10 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52917517665) |
-| 2026-12-31 12:09 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52917273975) |
 <!-- RESULTS:END -->
 
 ## What is tested
