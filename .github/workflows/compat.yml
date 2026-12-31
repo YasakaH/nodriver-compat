@@ -44,7 +44,7 @@ jobs:
           cat > /tmp/warm.py <<'PY'
           import nodriver as uc, asyncio, time
           async def m():
-              for i in range(3):
+              for i in range(2):
                   t = time.monotonic()
                   try:
                       b = await uc.start(headless=True, sandbox=False); print('warm', i, 'OK', round(time.monotonic()-t,1)); b.stop(); await asyncio.sleep(2)
@@ -52,10 +52,39 @@ jobs:
                       print('warm', i, 'FAIL', round(time.monotonic()-t,1))
           uc.loop().run_until_complete(m())
           PY
-          python /tmp/warm.py 2>&1 | grep warm || true
-          echo "--- chrome direct, new profile"; timeout 15 google-chrome --headless=new --no-sandbox --user-data-dir=/tmp/w1 --remote-debugging-port=9401 about:blank > /tmp/w1.log 2>&1 & sleep 8; curl -s -m 3 http://127.0.0.1:9401/json/version | head -3 || echo "no devtools 9401"; grep -i "devtools listening" /tmp/w1.log || true
-          python /tmp/warm.py 2>&1 | grep warm || true
-          xvfb-run -a python tests/smoke.py --out /tmp/c.json 2>&1 | grep -E "PASS launch|FAIL launch|passed" || true
+          cat > /tmp/manual.py <<'PY'
+          import asyncio, nodriver.core.config as c, urllib.request, glob, os
+          async def main():
+              cfg = c.Config(headless=True, sandbox=False)
+              cfg.host = "127.0.0.1"
+              import nodriver.core.util as u
+              cfg.port = u.free_port()
+              params = cfg()
+              print("manual params tail", params[-4:])
+              p = await asyncio.create_subprocess_exec(cfg.browser_executable_path, *params, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+              for k in range(10):
+                  await asyncio.sleep(1)
+                  try:
+                      r = urllib.request.urlopen(f"http://127.0.0.1:{cfg.port}/json/version", timeout=2).read()
+                      print("manual devtools OK after", k+1, "s"); break
+                  except Exception as e:
+                      pass
+              else:
+                  print("manual devtools FAIL; returncode", p.returncode)
+              print("port file", glob.glob(os.path.join(cfg.user_data_dir, "DevToolsActivePort")))
+              p.terminate()
+              try:
+                  out, err = await asyncio.wait_for(p.communicate(), 5)
+              except Exception:
+                  p.kill(); out, err = await p.communicate()
+              print("stderr tail:", " | ".join(l for l in err.decode(errors="replace").splitlines() if "dbus" not in l)[-800:])
+          asyncio.run(main())
+          PY
+          echo "--- nodriver before"; python /tmp/warm.py 2>&1 | grep warm || true
+          echo "--- manual launch with nodriver args"; python /tmp/manual.py 2>&1 | grep -v dbus || true
+          echo "--- nodriver after manual"; python /tmp/warm.py 2>&1 | grep warm || true
+          echo "--- dump-dom only"; timeout 20 google-chrome --headless=new --no-sandbox --dump-dom about:blank > /dev/null 2>&1 || true
+          echo "--- nodriver after dump-dom"; python /tmp/warm.py 2>&1 | grep warm || true
 
       - name: Update the README results
         run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
