@@ -1,5 +1,91 @@
 [
   {
+    "date_utc": "2026-12-31 06:53",
+    "nodriver": "0.50.99",
+    "chrome": "Google Chrome 159.0.8154.112",
+    "python": "3.12.16",
+    "os": "Linux 7.0.0-1024-azure",
+    "passed": 0,
+    "total": 12,
+    "ok": false,
+    "checks": [
+      {
+        "name": "launch (headless)",
+        "ok": false,
+        "detail": "Exception: --------------------- Failed to connect to browser --------------------- One of the causes could be when you are running as root. In that case you need to pass no_sandbox=True",
+        "seconds": 2.79
+      },
+      {
+        "name": "navigate (headless)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "select (headless)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "evaluate (headless)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "screenshot (headless)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "cookies (headless)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "launch (headed)",
+        "ok": false,
+        "detail": "Exception: --------------------- Failed to connect to browser --------------------- One of the causes could be when you are running as root. In that case you need to pass no_sandbox=True",
+        "seconds": 2.76
+      },
+      {
+        "name": "navigate (headed)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "select (headed)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "evaluate (headed)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "screenshot (headed)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      },
+      {
+        "name": "cookies (headed)",
+        "ok": false,
+        "detail": "skipped: launch failed",
+        "seconds": 0
+      }
+    ],
+    "date_ist": "2026-12-31 12:23 IST",
+    "run_url": "https://github.com/YasakaH/nodriver-compat/actions/runs/52919093694"
+  },
+  {
     "date_utc": "2026-12-31 06:40",
     "nodriver": "0.50.99",
     "chrome": "Google Chrome 159.0.8154.112",
