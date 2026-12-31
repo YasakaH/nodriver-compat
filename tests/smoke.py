@@ -97,8 +97,17 @@ async def run_mode(headless, url, suite, shots_dir):
     state = {}
 
     async def launch():
-        state["browser"] = await uc.start(headless=headless, sandbox=SANDBOX)
-        return f"browser started ({label})"
+        # A launch can occasionally fail on a busy CI runner; try up to 3 times.
+        last = None
+        for attempt in range(1, 4):
+            try:
+                state["browser"] = await uc.start(headless=headless, sandbox=SANDBOX)
+                return f"browser started ({label})" + (f" on attempt {attempt}" if attempt > 1 else "")
+            except Exception as e:
+                last = e
+                print(f"launch ({label}) attempt {attempt} failed: {' '.join(str(e).split())[:120]}", flush=True)
+                await asyncio.sleep(3)
+        raise last
 
     if not await suite.check(f"launch ({label})", launch):
         for name in ("navigate", "select", "evaluate", "screenshot", "cookies"):

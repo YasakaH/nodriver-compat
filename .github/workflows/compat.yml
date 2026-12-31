@@ -39,21 +39,6 @@ jobs:
         continue-on-error: true
         run: xvfb-run -a python tests/smoke.py --out results/latest.json
 
-      - name: Temporary debug-log experiment
-        run: |
-          cat > /tmp/dbg.py <<'PY'
-          import nodriver as uc, logging, sys, time, asyncio
-          logging.basicConfig(level=logging.DEBUG, stream=sys.stdout, format="%(levelname)s:%(name)s:%(message)s")
-          async def m():
-              t = time.monotonic()
-              try:
-                  b = await uc.start(headless=True, sandbox=False); print('DBG OK', round(time.monotonic()-t,1)); b.stop(); await asyncio.sleep(1)
-              except Exception as e:
-                  print('DBG FAIL', round(time.monotonic()-t,1))
-          uc.loop().run_until_complete(m())
-          PY
-          echo "--- debug logging, no xvfb"; python /tmp/dbg.py 2>&1 | grep -v dbus | grep -v "not a valid candidate" || true
-          echo "--- smoke with debug logging under xvfb"; xvfb-run -a python -c "import logging,sys,runpy; logging.basicConfig(level=logging.DEBUG, stream=sys.stdout); sys.argv=['tests/smoke.py','--out','/tmp/d.json']; runpy.run_path('tests/smoke.py', run_name='__main__')" 2>&1 | grep -v dbus | grep -v "not a valid candidate" | grep -E "PASS|FAIL|passed|starting|executable|arguments|port|Error|error" | head -60 || true
 
       - name: Update the README results
         run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
