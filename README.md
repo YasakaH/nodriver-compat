@@ -76,6 +76,13 @@ To run the same check in your own repository, copy `tests/smoke.py` and add a wo
 
 The workflow [`.github/workflows/compat.yml`](.github/workflows/compat.yml) runs every Monday at 03:30 UTC (09:00 IST) and can also be started by hand from the Actions tab. GitHub may start scheduled runs later than the planned time.
 
+## If a check fails
+
+A failed check means nodriver or Chrome changed something that the smoke tests rely on. The run log shows which check failed and why. For debugging compatibility problems in your own scripts, see Cookbook recipe 29 (Build Resilient Browser Automation) and Playbook recipe 40 (Diagnose Browser Compatibility):
+
+- Python Browser Automation Cookbook: https://versatilesparks.qzz.io/books/cookbook/?ref=github
+- Browser Automation Playbook: https://versatilesparks.qzz.io/books/playbook/?ref=github
+
 ## Learn more
 
 - Free 4-page sample: https://haniniverse74.gumroad.com/l/nodriver-free-sample
