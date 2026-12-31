@@ -99,7 +99,7 @@ async def run_mode(headless, url, suite, shots_dir):
     async def launch():
         # A launch can occasionally fail on a busy CI runner; try up to 3 times.
         last = None
-        for attempt in range(1, 4):
+        for attempt in range(1, 6):
             try:
                 state["browser"] = await uc.start(headless=headless, sandbox=SANDBOX)
                 return f"browser started ({label})" + (f" on attempt {attempt}" if attempt > 1 else "")
@@ -118,8 +118,14 @@ async def run_mode(headless, url, suite, shots_dir):
     try:
         async def navigate():
             state["tab"] = await browser.get(url)
-            title = await state["tab"].evaluate("document.title")
-            expect(title == "Compat test page", f"unexpected title {title!r}")
+            title = ""
+            for _ in range(20):  # give the page up to ~10 s to finish loading
+                title = await state["tab"].evaluate("document.title")
+                if title == "Compat test page":
+                    break
+                await state["tab"].sleep(0.5)
+            href = await state["tab"].evaluate("location.href")
+            expect(title == "Compat test page", f"unexpected title {title!r}, url {href!r}")
             return f"title = {title!r}"
 
         async def select():
