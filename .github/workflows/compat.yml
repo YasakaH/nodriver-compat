@@ -1,12 +1,22 @@
-name: Weekly nodriver compatibility check
+name: Daily nodriver compatibility check
 
 on:
   schedule:
-    - cron: "30 3 * * 1"   # Mondays 03:30 UTC = 09:00 IST
+    - cron: "30 3 * * *"   # daily 03:30 UTC = 09:00 IST
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show any alerts, but do not post to Bluesky, open issues, or update the alert state"
+        type: boolean
+        default: false
+      check_login:
+        description: "Also log in to Bluesky to confirm the credentials work (posts nothing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: compat
@@ -27,34 +37,71 @@ jobs:
           python -m pip install --upgrade nodriver
           python -m pip show nodriver | grep -i ^version
 
-      - name: Install stable Google Chrome
+      - name: Install stable and Beta Google Chrome
         run: |
           wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          wget -q https://dl.google.com/linux/direct/google-chrome-beta_current_amd64.deb
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb xvfb
-          google-chrome --version
+          sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb ./google-chrome-beta_current_amd64.deb xvfb
+          google-chrome-stable --version
+          google-chrome-beta --version
 
-      - name: Run the smoke tests
-        id: smoke
+      - name: Run the smoke tests with stable Chrome
+        id: stable
         continue-on-error: true
-        run: xvfb-run -a python tests/smoke.py --out results/latest.json
+        env:
+          CHROME_PATH: /usr/bin/google-chrome-stable
+        run: xvfb-run -a python tests/smoke.py --out results/latest-stable.json --channel stable
 
+      - name: Run the smoke tests with Chrome Beta
+        id: beta
+        continue-on-error: true
+        env:
+          CHROME_PATH: /usr/bin/google-chrome-beta
+        run: xvfb-run -a python tests/smoke.py --out results/latest-beta.json --channel beta
 
       - name: Update the README results
-        run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: python tests/update_readme.py results/latest-stable.json results/latest-beta.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Check Bluesky login
+        if: github.event_name == 'workflow_dispatch' && inputs.check_login
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: python3 tests/alerts.py --check-login
+
+      - name: Send alerts if something changed
+        id: alerts
+        continue-on-error: true
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tests/alerts.py --run-url "$RUN_URL" --dry-run
+          else
+            python3 tests/alerts.py --run-url "$RUN_URL"
+          fi
 
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md results/history.json results/badge.svg
+          git add README.md results/
+          git reset -q -- results/latest-stable.json results/latest-beta.json results/latest.json || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
             git commit -m "Compatibility results: $(date -u +%Y-%m-%d)"
+            git pull --rebase -q origin main
             git push
           fi
 
-      - name: Fail if any check failed
-        if: steps.smoke.outcome == 'failure'
-        run: exit 1
+      - name: Fail if any check or the alert step failed
+        if: steps.stable.outcome == 'failure' || steps.beta.outcome == 'failure' || steps.alerts.outcome == 'failure'
+        run: |
+          echo "stable: ${{ steps.stable.outcome }}, beta: ${{ steps.beta.outcome }}, alerts: ${{ steps.alerts.outcome }}"
+          exit 1

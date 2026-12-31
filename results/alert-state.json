@@ -1,0 +1,14 @@
+{
+  "channels": {
+    "stable": {
+      "ok": true,
+      "nodriver": "0.50.99",
+      "chrome": "159.0.8154.112",
+      "passed": 12,
+      "total": 12,
+      "failed": [],
+      "date_utc": "2026-12-31 07:27"
+    }
+  },
+  "alerts_sent": 0
+}

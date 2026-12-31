@@ -1,8 +1,8 @@
 """
-Add the latest smoke-test result to results/history.json and refresh the
-results table and badge in README.md.
+Add the latest smoke-test results (stable Chrome, and Chrome Beta if present)
+to results/history.json and refresh the results tables and badges in README.md.
 
-  python tests/update_readme.py results/latest.json
+  python tests/update_readme.py results/latest-stable.json [results/latest-beta.json] [run_url]
 """
 import datetime as dt
 import json
@@ -12,9 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "results" / "history.json"
 README = ROOT / "README.md"
-BADGE = ROOT / "results" / "badge.svg"
+BADGES = {"stable": ROOT / "results" / "badge.svg", "beta": ROOT / "results" / "badge-beta.svg"}
 START, END = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
-KEEP = 52  # one year of weekly runs
+KEEP = 120  # about two months of daily runs on two channels
+CHANNELS = ("stable", "beta")
 
 
 def ist(date_utc):
@@ -24,6 +25,10 @@ def ist(date_utc):
 
 def short_chrome(v):
     return v.replace("Google Chrome ", "").replace("Chromium ", "")
+
+
+def channel_of(entry):
+    return entry.get("channel") or "stable"
 
 
 def esc(s):
@@ -54,23 +59,16 @@ def badge_svg(label, message, color):
 '''
 
 
-def main():
-    latest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    history = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
-    latest["date_ist"] = ist(latest["date_utc"])
-    latest["run_url"] = sys.argv[2] if len(sys.argv) > 2 else ""
-    history.insert(0, latest)
-    history = history[:KEEP]
-    HISTORY.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
-
+def channel_lines(latest, channel):
+    name = "stable Chrome" if channel == "stable" else "Chrome Beta"
     status = "passing" if latest["ok"] else "failing"
     color = "#2ea44f" if latest["ok"] else "#d73a49"
-    label = f"nodriver {latest['nodriver']} + Chrome {short_chrome(latest['chrome'])}"
-    BADGE.write_text(badge_svg(label, f"{latest['passed']}/{latest['total']} {status}", color), encoding="utf-8")
-
+    label = f"nodriver {latest['nodriver']} + {name} {short_chrome(latest['chrome'])}"
+    BADGES[channel].write_text(badge_svg(label, f"{latest['passed']}/{latest['total']} {status}", color), encoding="utf-8")
     lines = [
-        START,
-        f"![compatibility status](results/badge.svg)",
+        f"### {name}",
+        "",
+        f"![nodriver + {name} status](results/{BADGES[channel].name})",
         "",
         f"Last run: **{latest['date_ist']}**. nodriver **{latest['nodriver']}**, {latest['chrome']}, "
         f"Python {latest['python']}, {latest['os']}. Result: **{latest['passed']}/{latest['total']} checks passed**.",
@@ -81,18 +79,50 @@ def main():
     for c in latest["checks"]:
         detail = str(c["detail"]).replace("|", "\\|")
         lines.append(f"| {c['name']} | {'✅ pass' if c['ok'] else '❌ fail'} | {detail} |")
-    lines += ["", "### History", "", "| Date | nodriver | Chrome | Passed | Run |", "|---|---|---|---|---|"]
+    lines.append("")
+    return lines
+
+
+def main():
+    args = sys.argv[1:]
+    run_url = ""
+    if args and args[-1].startswith("http"):
+        run_url = args.pop()
+    history = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
+    fresh = []
+    for path in args:
+        p = Path(path)
+        if not p.exists():
+            print(f"No result file {path}; skipping")
+            continue
+        latest = json.loads(p.read_text(encoding="utf-8"))
+        latest.setdefault("channel", "stable")
+        latest["date_ist"] = ist(latest["date_utc"])
+        latest["run_url"] = run_url
+        fresh.append(latest)
+    if not fresh:
+        sys.exit("No result files found")
+    history = fresh[::-1] + history
+    history = history[:KEEP]
+    HISTORY.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
+
+    lines = [START, ""]
+    for channel in CHANNELS:
+        latest = next((h for h in history if channel_of(h) == channel), None)
+        if latest:
+            lines += channel_lines(latest, channel)
+    lines += ["### History", "", "| Date | Channel | nodriver | Chrome | Passed | Run |", "|---|---|---|---|---|---|"]
     for h in history:
         run = f"[log]({h['run_url']})" if h.get("run_url") else ""
         mark = "✅" if h["ok"] else "❌"
-        lines.append(f"| {h.get('date_ist') or ist(h['date_utc'])} | {h['nodriver']} | {short_chrome(h['chrome'])} | {mark} {h['passed']}/{h['total']} | {run} |")
+        lines.append(f"| {h.get('date_ist') or ist(h['date_utc'])} | {channel_of(h)} | {h['nodriver']} | {short_chrome(h['chrome'])} | {mark} {h['passed']}/{h['total']} | {run} |")
     lines.append(END)
     block = "\n".join(lines)
 
     readme = README.read_text(encoding="utf-8")
     a, b = readme.index(START), readme.index(END) + len(END)
     README.write_text(readme[:a] + block + readme[b:], encoding="utf-8")
-    print(f"README updated: {latest['passed']}/{latest['total']} passed")
+    print("README updated: " + ", ".join(f"{f['channel']} {f['passed']}/{f['total']}" for f in fresh))
 
 
 if __name__ == "__main__":

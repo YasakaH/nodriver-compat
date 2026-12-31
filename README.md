@@ -1,8 +1,14 @@
 # nodriver compatibility monitor
 
-A weekly check that [nodriver](https://github.com/ultrafunkamsterdam/nodriver) still works with the latest nodriver release and the current stable Google Chrome.
+[![Daily nodriver compatibility check](https://github.com/YasakaH/nodriver-compat/actions/workflows/compat.yml/badge.svg)](https://github.com/YasakaH/nodriver-compat/actions/workflows/compat.yml)
+![nodriver + stable Chrome](results/badge.svg)
+![nodriver + Chrome Beta](results/badge-beta.svg)
 
-Every Monday, a GitHub Actions workflow installs the newest nodriver from PyPI and stable Chrome, runs a small smoke-test suite against a local test page, and commits the results to this README. Unofficial community project, not affiliated with the nodriver project.
+A daily check that [nodriver](https://github.com/ultrafunkamsterdam/nodriver) still works with the latest nodriver release, the current stable Google Chrome and Chrome Beta. Chrome Beta is usually a few weeks ahead of stable, so a failure there is an early warning.
+
+Every day at 09:00 IST, a GitHub Actions workflow installs the newest nodriver from PyPI, stable Chrome and Chrome Beta, runs a small smoke-test suite against a local test page, and commits the results to this README. Unofficial community project, not affiliated with the nodriver project.
+
+**Subscribe to alerts:** when a result flips (pass to fail, or fail to pass) or a new nodriver or Chrome version is tested, an alert is posted on Bluesky and opened as an [alert issue](https://github.com/YasakaH/nodriver-compat/issues?q=label%3Aalert) here. To get them, follow [yasakahanini.bsky.social on Bluesky](https://bsky.app/profile/yasakahanini.bsky.social) and [watch this repository](https://github.com/YasakaH/nodriver-compat) on GitHub (Watch, then All Activity, or Custom and tick Issues).
 
 ## Latest results
 
@@ -62,11 +68,21 @@ To run the same check in your own repository, copy `tests/smoke.py` and add a wo
 
 ## Schedule
 
-The workflow [`.github/workflows/compat.yml`](.github/workflows/compat.yml) runs every Monday at 03:30 UTC (09:00 IST) and can also be started by hand from the Actions tab. GitHub may start scheduled runs later than the planned time.
+The workflow [`.github/workflows/compat.yml`](.github/workflows/compat.yml) runs every day at 03:30 UTC (09:00 IST), tests stable Chrome and Chrome Beta, and can also be started by hand from the Actions tab. GitHub may start scheduled runs later than the planned time.
 
 ## If a check fails
 
-A failed check means nodriver or Chrome changed something that the smoke tests rely on. The run log shows which check failed and why. For debugging compatibility problems in your own scripts, see Cookbook recipe 29 (Build Resilient Browser Automation) and Playbook recipe 40 (Diagnose Browser Compatibility):
+A failed check means nodriver or Chrome changed something that the smoke tests rely on. The run log shows which check failed and why.
+
+Things to try first:
+
+1. Update nodriver (`pip install --upgrade nodriver`) and Chrome, then run the smoke test again.
+2. If only the headed checks fail on a server, make sure a display is available (`xvfb-run -a python your_script.py`).
+3. If only headless checks fail after a Chrome update, try headed mode, or the reverse.
+4. Start Chrome with a fresh profile folder (`user_data_dir`) to rule out a profile left by an older Chrome version.
+5. Compare the failing check with the history table above to see which version introduced the change.
+
+For debugging compatibility problems in your own scripts, see Cookbook recipe 29 (Build Resilient Browser Automation) and Playbook recipe 40 (Diagnose Browser Compatibility):
 
 - Python Browser Automation Cookbook: https://versatilesparks.qzz.io/books/cookbook/?ref=github
 - Browser Automation Playbook: https://versatilesparks.qzz.io/books/playbook/?ref=github

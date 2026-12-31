@@ -1,7 +1,9 @@
 """
 Smoke tests for nodriver against the installed Chrome.
 
-  python tests/smoke.py --out results/latest.json
+  python tests/smoke.py --out results/latest.json [--channel stable|beta]
+
+Set CHROME_PATH to test a specific Chrome binary (for example /usr/bin/google-chrome-beta).
 
 Starts a local test page, then checks: launch, navigate, select, evaluate,
 screenshot, cookies and headless mode. Writes a JSON result and exits with
@@ -101,7 +103,10 @@ async def run_mode(headless, url, suite, shots_dir):
         last = None
         for attempt in range(1, 6):
             try:
-                state["browser"] = await uc.start(headless=headless, sandbox=SANDBOX)
+                kwargs = {}
+                if os.environ.get("CHROME_PATH"):
+                    kwargs["browser_executable_path"] = os.environ["CHROME_PATH"]
+                state["browser"] = await uc.start(headless=headless, sandbox=SANDBOX, **kwargs)
                 return f"browser started ({label})" + (f" on attempt {attempt}" if attempt > 1 else "")
             except Exception as e:
                 last = e
@@ -198,6 +203,8 @@ async def main_async(shots_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/latest.json")
+    ap.add_argument("--channel", default=os.environ.get("CHROME_CHANNEL", "stable"),
+                    help="Chrome channel that was tested: stable or beta (recorded in the result)")
     a = ap.parse_args()
     shots_dir = Path(tempfile.mkdtemp(prefix="ndcompat_"))
     try:
@@ -212,6 +219,7 @@ def main():
         "date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
         "nodriver": nd,
         "chrome": chrome,
+        "channel": a.channel,
         "python": platform.python_version(),
         "os": f"{platform.system()} {platform.release()}",
         "passed": passed,

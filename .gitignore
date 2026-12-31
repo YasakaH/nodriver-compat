@@ -2,3 +2,5 @@ __pycache__/
 .venv/
 shots/
 results/latest.json
+results/latest-stable.json
+results/latest-beta.json
