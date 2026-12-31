@@ -103,3 +103,26 @@ jobs:
           PY
           python /tmp/fresh.py
           ps aux | grep -i chrom | grep -v grep | head || true
+      - name: Profile dir and smoke first
+        run: |
+          cat > /tmp/prof.py <<'PY'
+          import nodriver as uc, asyncio, time, tempfile
+          async def main():
+              for i in range(2):
+                  d = tempfile.mkdtemp(prefix="ndrules_profile_")
+                  t = time.monotonic()
+                  try:
+                      b = await uc.start(headless=True, sandbox=False, user_data_dir=d)
+                      print("profile attempt", i, "OK", round(time.monotonic()-t,1)); b.stop(); await asyncio.sleep(2)
+                  except Exception as e:
+                      print("profile attempt", i, "FAIL", round(time.monotonic()-t,1))
+              t = time.monotonic()
+              try:
+                  b = await uc.start(headless=True)
+                  print("default sandbox attempt OK", round(time.monotonic()-t,1)); b.stop(); await asyncio.sleep(2)
+              except Exception as e:
+                  print("default sandbox attempt FAIL", round(time.monotonic()-t,1))
+          uc.loop().run_until_complete(main())
+          PY
+          python /tmp/prof.py
+          xvfb-run -a python tests/smoke.py --out /tmp/s.json 2>&1 | grep -E "PASS|FAIL|passed|nodriver 0" || true
