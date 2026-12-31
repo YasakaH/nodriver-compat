@@ -7,7 +7,16 @@
       "passed": 12,
       "total": 12,
       "failed": [],
-      "date_utc": "2026-12-31 07:27"
+      "date_utc": "2026-12-31 13:53"
+    },
+    "beta": {
+      "ok": true,
+      "nodriver": "0.50.99",
+      "chrome": "161.0.8219.4",
+      "passed": 12,
+      "total": 12,
+      "failed": [],
+      "date_utc": "2026-12-31 13:53"
     }
   },
   "alerts_sent": 0

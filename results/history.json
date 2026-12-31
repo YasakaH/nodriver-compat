@@ -1,5 +1,179 @@
 [
   {
+    "date_utc": "2026-12-31 13:53",
+    "nodriver": "0.50.99",
+    "chrome": "Google Chrome 161.0.8219.4 beta",
+    "channel": "beta",
+    "python": "3.12.16",
+    "os": "Linux 7.0.0-1024-azure",
+    "passed": 12,
+    "total": 12,
+    "ok": true,
+    "checks": [
+      {
+        "name": "launch (headless)",
+        "ok": true,
+        "detail": "browser started (headless)",
+        "seconds": 0.32
+      },
+      {
+        "name": "navigate (headless)",
+        "ok": true,
+        "detail": "title = 'Compat test page'",
+        "seconds": 0.1
+      },
+      {
+        "name": "select (headless)",
+        "ok": true,
+        "detail": "#heading found, 3 li.item found, missing selector returned None",
+        "seconds": 1.52
+      },
+      {
+        "name": "evaluate (headless)",
+        "ok": true,
+        "detail": "list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+        "seconds": 0.0
+      },
+      {
+        "name": "screenshot (headless)",
+        "ok": true,
+        "detail": "PNG written, 6995 bytes",
+        "seconds": 1.02
+      },
+      {
+        "name": "cookies (headless)",
+        "ok": true,
+        "detail": "cookie 'compat=ok' read, cookies saved to file",
+        "seconds": 0.03
+      },
+      {
+        "name": "launch (headed)",
+        "ok": true,
+        "detail": "browser started (headed)",
+        "seconds": 0.34
+      },
+      {
+        "name": "navigate (headed)",
+        "ok": true,
+        "detail": "title = 'Compat test page'",
+        "seconds": 0.1
+      },
+      {
+        "name": "select (headed)",
+        "ok": true,
+        "detail": "#heading found, 3 li.item found, missing selector returned None",
+        "seconds": 1.54
+      },
+      {
+        "name": "evaluate (headed)",
+        "ok": true,
+        "detail": "list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+        "seconds": 0.0
+      },
+      {
+        "name": "screenshot (headed)",
+        "ok": true,
+        "detail": "PNG written, 9444 bytes",
+        "seconds": 1.05
+      },
+      {
+        "name": "cookies (headed)",
+        "ok": true,
+        "detail": "cookie 'compat=ok' read, cookies saved to file",
+        "seconds": 0.01
+      }
+    ],
+    "date_ist": "2026-12-31 19:23 IST",
+    "run_url": "https://github.com/YasakaH/nodriver-compat/actions/runs/52976618508"
+  },
+  {
+    "date_utc": "2026-12-31 13:53",
+    "nodriver": "0.50.99",
+    "chrome": "Google Chrome 159.0.8154.112",
+    "channel": "stable",
+    "python": "3.12.16",
+    "os": "Linux 7.0.0-1024-azure",
+    "passed": 12,
+    "total": 12,
+    "ok": true,
+    "checks": [
+      {
+        "name": "launch (headless)",
+        "ok": true,
+        "detail": "browser started (headless)",
+        "seconds": 0.38
+      },
+      {
+        "name": "navigate (headless)",
+        "ok": true,
+        "detail": "title = 'Compat test page'",
+        "seconds": 0.12
+      },
+      {
+        "name": "select (headless)",
+        "ok": true,
+        "detail": "#heading found, 3 li.item found, missing selector returned None",
+        "seconds": 1.53
+      },
+      {
+        "name": "evaluate (headless)",
+        "ok": true,
+        "detail": "list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "seconds": 0.0
+      },
+      {
+        "name": "screenshot (headless)",
+        "ok": true,
+        "detail": "PNG written, 6995 bytes",
+        "seconds": 1.03
+      },
+      {
+        "name": "cookies (headless)",
+        "ok": true,
+        "detail": "cookie 'compat=ok' read, cookies saved to file",
+        "seconds": 0.0
+      },
+      {
+        "name": "launch (headed)",
+        "ok": true,
+        "detail": "browser started (headed)",
+        "seconds": 0.35
+      },
+      {
+        "name": "navigate (headed)",
+        "ok": true,
+        "detail": "title = 'Compat test page'",
+        "seconds": 0.07
+      },
+      {
+        "name": "select (headed)",
+        "ok": true,
+        "detail": "#heading found, 3 li.item found, missing selector returned None",
+        "seconds": 1.53
+      },
+      {
+        "name": "evaluate (headed)",
+        "ok": true,
+        "detail": "list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "seconds": 0.0
+      },
+      {
+        "name": "screenshot (headed)",
+        "ok": true,
+        "detail": "PNG written, 9444 bytes",
+        "seconds": 1.31
+      },
+      {
+        "name": "cookies (headed)",
+        "ok": true,
+        "detail": "cookie 'compat=ok' read, cookies saved to file",
+        "seconds": 0.0
+      }
+    ],
+    "date_ist": "2026-12-31 19:23 IST",
+    "run_url": "https://github.com/YasakaH/nodriver-compat/actions/runs/52976618508"
+  },
+  {
     "date_utc": "2026-12-31 13:52",
     "nodriver": "0.50.99",
     "chrome": "Google Chrome 161.0.8219.4 beta",
