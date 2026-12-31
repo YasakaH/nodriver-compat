@@ -9,7 +9,7 @@ Every Monday, a GitHub Actions workflow installs the newest nodriver from PyPI a
 <!-- RESULTS:START -->
 ![compatibility status](results/badge.svg)
 
-Last run: **2026-12-31 12:33 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **0/12 checks passed**.
+Last run: **2026-12-31 12:35 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1021-aws. Result: **0/12 checks passed**.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -30,6 +30,7 @@ Last run: **2026-12-31 12:33 IST**. nodriver **0.50.99**, Google Chrome 159.0.81
 
 | Date | nodriver | Chrome | Passed | Run |
 |---|---|---|---|---|
+| 2026-12-31 12:35 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920490968) |
 | 2026-12-31 12:33 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920320352) |
 | 2026-12-31 12:31 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52920098451) |
 | 2026-12-31 12:30 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52919900888) |
