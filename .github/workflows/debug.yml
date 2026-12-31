@@ -87,3 +87,19 @@ jobs:
           uc.loop().run_until_complete(m())
           PY
           xvfb-run -a python /tmp/headed.py 2>&1 | grep -v dbus | tail -3 || true
+      - name: Fresh process launches first
+        run: |
+          cat > /tmp/fresh.py <<'PY'
+          import nodriver as uc, asyncio, time
+          async def main():
+              for i in range(4):
+                  t = time.monotonic()
+                  try:
+                      b = await uc.start(headless=True, sandbox=False)
+                      print("fresh attempt", i, "OK", round(time.monotonic()-t,1)); b.stop(); await asyncio.sleep(2)
+                  except Exception as e:
+                      print("fresh attempt", i, "FAIL", round(time.monotonic()-t,1))
+          uc.loop().run_until_complete(main())
+          PY
+          python /tmp/fresh.py
+          ps aux | grep -i chrom | grep -v grep | head || true
