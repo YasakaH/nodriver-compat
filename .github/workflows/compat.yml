@@ -40,6 +40,23 @@ jobs:
         run: xvfb-run -a python tests/smoke.py --out results/latest.json
 
 
+      - name: Temporary environment check
+        run: |
+          env | grep -i -E "proxy|display|chrome|dbus|xdg" || true
+          cat > /tmp/e.py <<'PY'
+          import nodriver as uc, asyncio, os, urllib.request
+          print("python proxies:", urllib.request.getproxies())
+          async def m():
+              for i in range(3):
+                  try:
+                      b = await uc.start(headless=True, sandbox=False); print('env start', i, 'OK'); b.stop(); await asyncio.sleep(2)
+                  except Exception as e:
+                      print('env start', i, 'FAIL')
+          uc.loop().run_until_complete(m())
+          PY
+          python /tmp/e.py 2>&1 | grep -E "prox|env start" || true
+          xvfb-run -a python tests/smoke.py --out /tmp/e.json 2>&1 | grep -E "PASS launch|FAIL launch|attempt|passed" || true
+
       - name: Update the README results
         run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
