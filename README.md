@@ -13,9 +13,12 @@ Every day at 09:00 IST, a GitHub Actions workflow installs the newest nodriver f
 ## Latest results
 
 <!-- RESULTS:START -->
-![compatibility status](results/badge.svg)
 
-Last run: **2026-12-31 12:57 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
+### stable Chrome
+
+![nodriver + stable Chrome status](results/badge.svg)
+
+Last run: **2026-12-31 19:22 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -32,12 +35,35 @@ Last run: **2026-12-31 12:57 IST**. nodriver **0.50.99**, Google Chrome 159.0.81
 | screenshot (headed) | ✅ pass | PNG written, 9444 bytes |
 | cookies (headed) | ✅ pass | cookie 'compat=ok' read, cookies saved to file |
 
+### Chrome Beta
+
+![nodriver + Chrome Beta status](results/badge-beta.svg)
+
+Last run: **2026-12-31 19:22 IST**. nodriver **0.50.99**, Google Chrome 161.0.8219.4 beta, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
+
+| Check | Result | Detail |
+|---|---|---|
+| launch (headless) | ✅ pass | browser started (headless) |
+| navigate (headless) | ✅ pass | title = 'Compat test page' |
+| select (headless) | ✅ pass | #heading found, 3 li.item found, missing selector returned None |
+| evaluate (headless) | ✅ pass | list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36 |
+| screenshot (headless) | ✅ pass | PNG written, 6995 bytes |
+| cookies (headless) | ✅ pass | cookie 'compat=ok' read, cookies saved to file |
+| launch (headed) | ✅ pass | browser started (headed) |
+| navigate (headed) | ✅ pass | title = 'Compat test page' |
+| select (headed) | ✅ pass | #heading found, 3 li.item found, missing selector returned None |
+| evaluate (headed) | ✅ pass | list length 3, JSON round-trip ok, user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36 |
+| screenshot (headed) | ✅ pass | PNG written, 9444 bytes |
+| cookies (headed) | ✅ pass | cookie 'compat=ok' read, cookies saved to file |
+
 ### History
 
-| Date | nodriver | Chrome | Passed | Run |
-|---|---|---|---|---|
-| 2026-12-31 12:57 IST | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52923493483) |
-| 2026-12-31 12:40 IST | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52921147820) |
+| Date | Channel | nodriver | Chrome | Passed | Run |
+|---|---|---|---|---|---|
+| 2026-12-31 19:22 IST | beta | 0.50.99 | 161.0.8219.4 beta | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52976427325) |
+| 2026-12-31 19:22 IST | stable | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52976427325) |
+| 2026-12-31 12:57 IST | stable | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52923493483) |
+| 2026-12-31 12:40 IST | stable | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52921147820) |
 <!-- RESULTS:END -->
 
 ## What is tested
