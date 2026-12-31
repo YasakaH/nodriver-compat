@@ -25,7 +25,8 @@ from pathlib import Path
 
 import nodriver as uc
 
-ARGS = ["--no-sandbox"] if hasattr(os, "geteuid") and os.geteuid() == 0 else []
+# GitHub-hosted Ubuntu runners block Chrome's sandbox, so turn it off there.
+SANDBOX = not (os.environ.get("GITHUB_ACTIONS") == "true" or (hasattr(os, "geteuid") and os.geteuid() == 0))
 
 PAGE = b"""<!doctype html><html><head><title>Compat test page</title></head><body>
 <h1 id="heading">Hello nodriver</h1>
@@ -78,7 +79,7 @@ class Suite:
             detail = await asyncio.wait_for(coro_fn(), timeout=60)
             ok = True
         except Exception as e:  # record the failure, keep going
-            detail = f"{type(e).__name__}: {e}"[:300]
+            detail = " ".join(f"{type(e).__name__}: {e}".split())[:300]
             ok = False
         secs = round(time.monotonic() - start, 2)
         self.checks.append({"name": name, "ok": ok, "detail": str(detail), "seconds": secs})
@@ -96,7 +97,7 @@ async def run_mode(headless, url, suite, shots_dir):
     state = {}
 
     async def launch():
-        state["browser"] = await uc.start(headless=headless, browser_args=ARGS)
+        state["browser"] = await uc.start(headless=headless, sandbox=SANDBOX)
         return f"browser started ({label})"
 
     if not await suite.check(f"launch ({label})", launch):
