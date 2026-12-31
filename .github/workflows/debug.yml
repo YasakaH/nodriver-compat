@@ -1,0 +1,32 @@
+name: Debug launch
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install -q nodriver==0.50.99
+          google-chrome --version
+          whoami; cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns || true
+          timeout 20 google-chrome --headless=new --dump-dom about:blank 2>&1 | tail -5 || true
+          echo --- nosandbox; timeout 20 google-chrome --headless=new --no-sandbox --dump-dom about:blank 2>&1 | tail -3 || true
+          python - <<'PY'
+          import nodriver as uc, os
+          print("GITHUB_ACTIONS", os.environ.get("GITHUB_ACTIONS"))
+          async def main():
+              for kw in [dict(sandbox=False), dict(browser_args=["--no-sandbox"]), dict(sandbox=False, browser_args=["--disable-dev-shm-usage"]), dict(sandbox=False, headless=False)]:
+                  try:
+                      b = await uc.start(headless=kw.pop("headless", True), **kw)
+                      print("OK", kw)
+                      b.stop()
+                  except Exception as e:
+                      print("FAIL", kw, " ".join(str(e).split())[:80])
+          uc.loop().run_until_complete(main())
+          PY
+          python -m nodriver 2>/dev/null || true
