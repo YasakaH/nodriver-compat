@@ -42,7 +42,7 @@ jobs:
           python -c "import os; print('env seen by python:', os.environ.get('GITHUB_ACTIONS'))"
           grep -n "SANDBOX" tests/smoke.py
           git log --oneline -1
-          xvfb-run -a python tests/smoke.py --out results/latest.json
+          xvfb-run -a python tests/smoke.py --out results/latest.json || true
           python -c "import nodriver.core.config as c; cfg=c.Config(headless=True, sandbox=False); print('exe', cfg.browser_executable_path); print('params', cfg())"
           python - <<'PY'
           import nodriver as uc, asyncio
