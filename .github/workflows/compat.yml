@@ -39,22 +39,23 @@ jobs:
         continue-on-error: true
         run: xvfb-run -a python tests/smoke.py --out results/latest.json
 
-      - name: Temporary launch comparison
+      - name: Temporary warm-up experiment
         run: |
-          cat > /tmp/plain.py <<'PY'
-          import nodriver as uc
+          cat > /tmp/warm.py <<'PY'
+          import nodriver as uc, asyncio, time
           async def m():
-              try:
-                  b = await uc.start(headless=True, sandbox=False); print('plain OK'); b.stop()
-              except Exception as e:
-                  print('plain FAIL')
+              for i in range(3):
+                  t = time.monotonic()
+                  try:
+                      b = await uc.start(headless=True, sandbox=False); print('warm', i, 'OK', round(time.monotonic()-t,1)); b.stop(); await asyncio.sleep(2)
+                  except Exception as e:
+                      print('warm', i, 'FAIL', round(time.monotonic()-t,1))
           uc.loop().run_until_complete(m())
           PY
-          echo "--- plain start"; python /tmp/plain.py 2>&1 | grep -E "plain" || true
-          echo "--- smoke without xvfb"; python tests/smoke.py --out /tmp/a.json 2>&1 | grep -E "PASS launch|FAIL launch|passed" || true
-          echo "--- start under xvfb"; xvfb-run -a python /tmp/plain.py 2>&1 | grep -E "plain" || true
-          echo "--- smoke under xvfb again"; xvfb-run -a python tests/smoke.py --out /tmp/b.json 2>&1 | grep -E "PASS launch|FAIL launch|passed" || true
-          ps aux | grep -c "[c]hrom" || true
+          python /tmp/warm.py 2>&1 | grep warm || true
+          echo "--- chrome direct, new profile"; timeout 15 google-chrome --headless=new --no-sandbox --user-data-dir=/tmp/w1 --remote-debugging-port=9401 about:blank > /tmp/w1.log 2>&1 & sleep 8; curl -s -m 3 http://127.0.0.1:9401/json/version | head -3 || echo "no devtools 9401"; grep -i "devtools listening" /tmp/w1.log || true
+          python /tmp/warm.py 2>&1 | grep warm || true
+          xvfb-run -a python tests/smoke.py --out /tmp/c.json 2>&1 | grep -E "PASS launch|FAIL launch|passed" || true
 
       - name: Update the README results
         run: python tests/update_readme.py results/latest.json "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
