@@ -29,4 +29,18 @@ jobs:
                       print("FAIL", kw, " ".join(str(e).split())[:80])
           uc.loop().run_until_complete(main())
           PY
-          python -m nodriver 2>/dev/null || true
+          echo HOME=$HOME
+          ls -ld "$HOME" /tmp; df -h /dev/shm
+          timeout 20 google-chrome --headless=new --no-sandbox --user-data-dir=/tmp/cprof --remote-debugging-port=9333 about:blank > /tmp/chrome.log 2>&1 & sleep 6; curl -s http://127.0.0.1:9333/json/version || echo no-devtools; cat /tmp/chrome.log | tail -20
+          python - <<'PY'
+          import nodriver as uc, logging, sys
+          logging.basicConfig(level=logging.DEBUG, stream=sys.stdout)
+          async def main():
+              try:
+                  b = await uc.start(headless=True, sandbox=False)
+                  print("OK")
+                  b.stop()
+              except Exception as e:
+                  print("FAIL")
+          uc.loop().run_until_complete(main())
+          PY
