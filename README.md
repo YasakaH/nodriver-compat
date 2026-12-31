@@ -7,7 +7,42 @@ Every Monday, a GitHub Actions workflow installs the newest nodriver from PyPI a
 ## Latest results
 
 <!-- RESULTS:START -->
-No results yet.
+![compatibility status](results/badge.svg)
+
+Last run: **2026-12-31 12:09 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **0/12 checks passed**.
+
+| Check | Result | Detail |
+|---|---|---|
+| launch (headless) | ❌ fail | Exception: 
+                ---------------------
+                Failed to connect to browser
+                ---------------------
+                One of the causes could be when you are running as root.
+                In that case you need to pass no_sandbox=True 
+                 |
+| navigate (headless) | ❌ fail | skipped: launch failed |
+| select (headless) | ❌ fail | skipped: launch failed |
+| evaluate (headless) | ❌ fail | skipped: launch failed |
+| screenshot (headless) | ❌ fail | skipped: launch failed |
+| cookies (headless) | ❌ fail | skipped: launch failed |
+| launch (headed) | ❌ fail | Exception: 
+                ---------------------
+                Failed to connect to browser
+                ---------------------
+                One of the causes could be when you are running as root.
+                In that case you need to pass no_sandbox=True 
+                 |
+| navigate (headed) | ❌ fail | skipped: launch failed |
+| select (headed) | ❌ fail | skipped: launch failed |
+| evaluate (headed) | ❌ fail | skipped: launch failed |
+| screenshot (headed) | ❌ fail | skipped: launch failed |
+| cookies (headed) | ❌ fail | skipped: launch failed |
+
+### History
+
+| Date | nodriver | Chrome | Passed | Run |
+|---|---|---|---|---|
+| 2026-12-31 12:09 IST | 0.50.99 | 159.0.8154.112 | ❌ 0/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52917273975) |
 <!-- RESULTS:END -->
 
 ## What is tested
