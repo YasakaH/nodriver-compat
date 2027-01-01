@@ -18,7 +18,7 @@ Every day at 09:00 IST, a GitHub Actions workflow installs the newest nodriver f
 
 ![nodriver + stable Chrome status](results/badge.svg)
 
-Last run: **2026-12-31 19:23 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
+Last run: **2027-01-01 17:07 IST**. nodriver **0.50.99**, Google Chrome 159.0.8154.112, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -39,7 +39,7 @@ Last run: **2026-12-31 19:23 IST**. nodriver **0.50.99**, Google Chrome 159.0.81
 
 ![nodriver + Chrome Beta status](results/badge-beta.svg)
 
-Last run: **2026-12-31 19:23 IST**. nodriver **0.50.99**, Google Chrome 161.0.8219.4 beta, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
+Last run: **2027-01-01 17:07 IST**. nodriver **0.50.99**, Google Chrome 161.0.8219.4 beta, Python 3.12.16, Linux 7.0.0-1024-azure. Result: **12/12 checks passed**.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -60,6 +60,8 @@ Last run: **2026-12-31 19:23 IST**. nodriver **0.50.99**, Google Chrome 161.0.82
 
 | Date | Channel | nodriver | Chrome | Passed | Run |
 |---|---|---|---|---|---|
+| 2027-01-01 17:07 IST | beta | 0.50.99 | 161.0.8219.4 beta | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/53133002634) |
+| 2027-01-01 17:07 IST | stable | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/53133002634) |
 | 2026-12-31 19:23 IST | beta | 0.50.99 | 161.0.8219.4 beta | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52976618508) |
 | 2026-12-31 19:23 IST | stable | 0.50.99 | 159.0.8154.112 | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52976618508) |
 | 2026-12-31 19:22 IST | beta | 0.50.99 | 161.0.8219.4 beta | ✅ 12/12 | [log](https://github.com/YasakaH/nodriver-compat/actions/runs/52976427325) |
